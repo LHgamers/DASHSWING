@@ -1,0 +1,31 @@
+import { chromium } from 'playwright'
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
+const errors=[]
+const page=await browser.newPage({viewport:{width:1280,height:800}})
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+page.on('pageerror',e=>errors.push('PAGEERROR '+e.message))
+await page.goto('http://127.0.0.1:3000/',{waitUntil:'domcontentloaded',timeout:120000})
+await page.waitForSelector('#dash-title',{state:'visible',timeout:120000})
+await page.waitForTimeout(800)
+await page.click('[data-title="new"]',{force:true})
+await page.waitForTimeout(3000)
+const S=()=>page.evaluate(()=>({paused:globalThis.__dash._game.state.paused,first:globalThis.__dash._game.lens.first,blend:+globalThis.__dash._game.lens.blend.toFixed(2),mode:globalThis.__dash._game.motor.action.mode,anchor:!!globalThis.__dash._game.motor.action.anchor,boundary:!!globalThis.__dash._game.motor.action.boundary}))
+console.log('S0',JSON.stringify(await S()))
+await page.keyboard.press('c')
+for (const t of [200,500,900,1600]) { await page.waitForTimeout(t===200?200:400); console.log('C'+t,JSON.stringify(await S())) }
+await page.keyboard.press('c')
+await page.waitForTimeout(600)
+// E on the street
+await page.evaluate(()=>globalThis.__dash._game.reset({position:[217,1,-120]}))
+await page.waitForTimeout(800)
+await page.keyboard.down('e')
+await page.waitForTimeout(1000)
+console.log('E_GROUND',JSON.stringify(await S()))
+await page.keyboard.up('e')
+// jump then E
+await page.keyboard.press('Space'); await page.waitForTimeout(350)
+await page.keyboard.down('e'); await page.waitForTimeout(900)
+console.log('E_AIR',JSON.stringify(await S()))
+await page.keyboard.up('e')
+console.log('ERRORS',JSON.stringify(errors.slice(0,10)))
+await browser.close()

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DashSwing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#18152f">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/src/screen.css">
+</head>
+<body>
+<div id="dash-rotate" aria-hidden="true"><div class="rot-card"><i>▭</i><b>Turn your phone</b><small>DashSwing plays in landscape only. Rotate the device.</small></div></div>
+<canvas id="scene" aria-label="Move with WASD, hold Shift to sprint, press Space to jump, hold E to swing, press X to interact, press N for the map, and press Escape for all controls."></canvas>
+<div id="dawn">
+  <div id="dawn-shots" aria-hidden="true"></div>
+  <div id="dawn-kicker" aria-label="LH Games">LH GAMES</div>
+  <div id="dawn-logo">DASH<b>SWING</b></div>
+  <div id="dawn-tip"></div>
+  <div class="press-any" aria-hidden="true">Loading the city…</div>
+  <h1 id="dawn-title">DashSwing</h1>
+  <div id="dawn-body">
+    <div id="dawn-progress" role="progressbar" aria-label="Loading the city" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="bar-fill"></i></div>
+    <div id="dawn-percent" aria-hidden="true">0%</div>
+    <div id="dawn-stage" role="status"></div>
+    <div id="dawn-branding"><span id="dawn-lhgames">DASHSWING</span></div>
+  </div>
+  <div id="dawn-message" role="status"></div>
+  <button type="button" hidden>Try again</button>
+  <noscript>Enable JavaScript to play.</noscript>
+</div>
+<div id="lh-intro" role="dialog" aria-label="LH Games intro" aria-modal="true" hidden>
+  <video playsinline muted aria-label="LH Games intro video"></video>
+  <div class="lh-intro-controls">
+    <span class="lh-intro-status" role="status"></span>
+    <button type="button" data-intro-sound>Enable intro sound</button>
+    <button type="button" data-intro-skip>Skip intro</button>
+  </div>
+</div>
+<!-- LH GAMES branding -->
+<div id="made-with" class="lhgames-brand"><span>LH GAMES</span></div>
+<!-- renderboy logo removed -->
+<script>
+// The title and the percentage show once their type is ready, or in a
+// plain heavy italic if it is slow to come: never one face, then the other.
+(()=>{
+  const dawn=document.getElementById('dawn'),set=type=>{if(!dawn.dataset.type)dawn.dataset.type=type}
+  if(!document.fonts)return set('plain')
+  document.fonts.load("italic 800 1em 'Barlow Condensed'",'DashSwing 0123456789%').then(f=>set(f.length?'ready':'plain'),()=>set('plain'))
+  setTimeout(()=>set('plain'),2500)
+})()
+</script>
+<script type="module" src="/src/intro.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body></html>
