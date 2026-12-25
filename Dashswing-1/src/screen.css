@@ -1,0 +1,94 @@
+@import '@fontsource/barlow-condensed/latin-800-italic.css';
+html,body{
+  background:#18152f;
+  color:#ffedcf;
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+/* A thumb held anywhere on the game selects no text, opens no callout,
+   loupe or link preview, flashes no tap highlight and zooms nothing on a
+   double tap. A modal dialog is named too, as some browsers give it text
+   selection of its own. Fields, and anything made editable, take text. */
+html,dialog{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+a,img,svg{-webkit-user-drag:none}
+input,textarea,[contenteditable]:not([contenteditable="false"]){
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%}
+.map.open{transition:.2s;cursor:pointer}
+.map.open{width:240px;height:240px}
+.map.open+.map-overlay{opacity:1}
+.map-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);opacity:0;transition:.3s;z-index:9999}
+.map-overlay img{max-width:90%;max-height:90%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.map-close{position:absolute;top:20px;right:20px;width:40px;height:40px;background:#fff;color:#140f28;border-radius:50%;font:bold 20px sans-serif;text-align:center;line-height:40px;cursor:pointer;z-index:10000}
+#lh-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#09070f;color:#ffedcf}
+#lh-intro[hidden]{display:none}
+#lh-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lh-intro-controls{position:absolute;inset:auto max(env(safe-area-inset-right),16px) max(env(safe-area-inset-bottom),16px) max(env(safe-area-inset-left),16px);
+  z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:10px;pointer-events:none}
+.lh-intro-controls>*{pointer-events:auto}
+.lh-intro-status{margin-right:auto;font:500 14px/1.3 system-ui,sans-serif;text-shadow:0 1px 4px #000}
+.lh-intro-controls button{margin:0;padding:10px 15px;border:1px solid #ffedcf88;border-radius:4px;
+  background:#18152fcc;color:#ffedcf;font:600 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.lh-intro-controls button:hover,.lh-intro-controls button:focus-visible{background:#342947}
+.lh-intro-controls [data-intro-skip]{border-color:#ffbd75;background:#ffbd75;color:#18152f}
+@media(max-width:480px){.lh-intro-controls{gap:6px}.lh-intro-controls button{padding:9px 10px;font-size:12px}}
+/* "Made with RenderBoy" (src/renderboy.js): its logo, then the words, one
+   link, taken by a finger at once. */
+.renderboy{display:inline-flex;align-items:center;gap:7px;pointer-events:auto;touch-action:manipulation;
+  color:inherit;text-decoration:none;white-space:nowrap}
+.renderboy b{font-weight:inherit}
+.renderboy .logo{flex:none;display:block;width:24px;height:22px;pointer-events:none}
+/* In the lower right corner once play starts:
+   the city switcher's chip (game/live.js), mirrored in the opposite corner,
+   once the type is ready. It gives way to an open card, and on a touch
+   screen to the thumbs once play starts (the menus carry it there). */
+#made-with{position:fixed;z-index:7;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  padding:6px 13px 6px 9px;border-radius:999px;background:rgba(21,19,42,.72);box-shadow:0 2px 10px rgba(0,0,0,.25);
+  font:italic 800 17px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff3dc;
+  -webkit-tap-highlight-color:transparent}
+#made-with{gap:0;transition:background .15s,padding .6s ease}
+#made-with b{color:#ffbd75}
+/* Folded to the logo a few seconds into play, as the count of players
+   folds (game/live.js), the words open again under a mouse. */
+#made-with span{display:block;overflow:hidden;max-width:11em;margin-left:7px;transition:max-width .6s ease,margin-left .6s ease,opacity .45s ease}
+#made-with.folded{padding:6px 9px}
+#made-with.folded span{max-width:0;margin-left:0;opacity:0}
+@media(hover:hover){#made-with.folded:is(:hover,:focus-visible){padding:6px 13px 6px 9px}#made-with.folded:is(:hover,:focus-visible) span{max-width:11em;margin-left:7px;opacity:1}}
+#made-with:focus-visible{outline:2px solid #ef6161;outline-offset:3px}
+@media(hover:hover){#made-with:hover{background:rgba(21,19,42,.9)}}
+body:has(dialog[open]) #made-with{visibility:hidden}
+/* ---------- Start and error: the game has no loading screen ----------
+   The title appears when the scene is ready. A lost-graphics restart is
+   told once, on a pill; a failed scene shows a small error card. */
+#dash-restart{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:90;
+  max-width:min(560px,86vw);padding:8px 18px;border-radius:999px;background:rgba(18,15,40,.88);color:#ffedcf;
+  font:italic 700 14px/1.35 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-align:center;
+  box-shadow:0 6px 22px rgba(0,0,0,.45);pointer-events:none;backdrop-filter:blur(6px);
+  border:1px solid rgba(255,237,207,.16)}
+#dash-load-error{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;
+  background:rgba(8,7,18,.78);backdrop-filter:blur(5px)}
+#dash-load-error .sheet{position:relative;width:min(440px,100%);padding:26px 26px 22px;text-align:center;
+  background:linear-gradient(168deg,#221c42,#161230 64%,#181135);
+  border:1px solid rgba(255,237,207,.18);border-radius:14px;
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 4px rgba(255,191,117,.06)}
+#dash-load-error h1{margin:0 0 10px;font:italic 800 44px/.9 'Barlow Condensed',sans-serif;letter-spacing:.02em;
+  text-transform:uppercase;color:#ffedcf;text-shadow:-2px 1.5px #ff5367}
+#dash-load-error p{margin:0 0 18px;font:500 14px/1.45 Barlow,sans-serif;color:#ffedcfe6}
+#dash-load-error button{margin:0;padding:12px 34px 13px;background:#ffbd75;border:0;border-radius:8px;cursor:pointer;
+  color:#1d1530;font:italic 800 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 4px 0 #c98a3f;transition:transform .14s ease,box-shadow .14s ease}
+#dash-load-error button:hover,#dash-load-error button:focus-visible{transform:translateY(-1px);box-shadow:0 5px 0 #c98a3f}
+#dash-load-error button:active{transform:translateY(2px);box-shadow:0 1px 0 #c98a3f}
+#dash-load-error button:focus-visible{outline:2px solid #5fe3cb;outline-offset:3px}
