@@ -1,0 +1,169 @@
+/* Tutorial overlay: one compact card, one instruction line, one ring on the
+   exact control. Fixed layout so text can never overlap. */
+
+.dash-tut {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dash-tut-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 16px 8vh;
+  pointer-events: none;
+  background: radial-gradient(72% 62% at 50% 38%, transparent 34%, rgba(10, 8, 24, .55) 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dash-tut-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(92vw, 520px);
+  margin: 0;
+  padding: 14px 18px 14px;
+  background: linear-gradient(160deg, rgba(30, 26, 58, .97), rgba(15, 12, 30, .98));
+  color: #ffedcf;
+  border: 1px solid #ffbd7555;
+  border-radius: 8px;
+  box-shadow: 0 14px 40px #000a, 0 0 34px #ffbd7522, inset 0 0 0 1px #ffedcf12;
+  pointer-events: auto;
+}
+
+.dash-tut-dots {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.dash-tut-dot {
+  width: 12px;
+  height: 4px;
+  border-radius: 999px;
+  background: #47d8c744;
+  transition: background .2s;
+}
+
+.dash-tut-dot-active {
+  background: #47d8c7;
+  box-shadow: 0 0 0 1px #ffedcfc0;
+}
+
+.dash-tut-kicker {
+  margin: 0;
+  font: italic 800 11px/1.15 'Barlow Condensed', sans-serif;
+  letter-spacing: .2em;
+  color: #5fe3cb;
+  text-shadow: 0 0 10px #5fe3cb88;
+}
+
+.dash-tut-msg {
+  margin: 0;
+  font: italic 800 clamp(21px, 3.4vw, 28px)/1.08 'Barlow Condensed', sans-serif;
+  color: #fff3dc;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #0d0b20;
+}
+
+.dash-tut-hint {
+  margin: 0;
+  font: 500 14px/1.35 Barlow, sans-serif;
+  color: #ffedcfc0;
+}
+
+.dash-tut-hint b {
+  color: #ffbd75;
+  font-style: italic;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.dash-tut-progress {
+  margin: 0;
+  font: italic 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: .14em;
+  color: #ffedcf7a;
+  text-transform: uppercase;
+}
+
+.dash-tut-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.dash-tut-actions button {
+  padding: 8px 13px;
+  font: italic 800 15px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: #ffedcf;
+  background: #2a2348;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 3px 0 #0d0b20;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .12s ease, background .12s ease, color .12s ease;
+}
+
+.dash-tut-actions button:hover,
+.dash-tut-actions button:focus-visible {
+  transform: translateY(-2px);
+  background: #ffbd75;
+  color: #18152f;
+}
+
+.dash-tut-exit { background: #6d2b3d; }
+
+.dash-tut-ring {
+  position: fixed;
+  display: none;
+  z-index: 31;
+  border: 2px solid #5fe3cb;
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px #5fe3cb2e, 0 0 24px #5fe3cb88;
+  animation: dash-tut-pulse 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes dash-tut-pulse {
+  0%, 100% { transform: scale(1); opacity: .95; }
+  50% { transform: scale(1.05); opacity: .7; }
+}
+
+body.dash-tut .ink-controls .pad,
+body.dash-tut .ink-controls .stick,
+body.dash-tut .ink-controls .cue,
+body.dash-tut .ink-controls.touch .cue {
+  display: flex !important;
+}
+
+body.dash-tut .ink-route .watch,
+body.dash-tut .ink-route .split {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .dash-tut-root { padding-bottom: 11vh; }
+  .dash-tut-card { padding: 11px 13px 12px; }
+  .dash-tut-msg { font-size: 20px; }
+  .dash-tut-actions button { padding: 7px 10px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 480px) {
+  .dash-tut-ring { animation: none; }
+  .dash-tut-root { padding-bottom: 6vh; }
+}

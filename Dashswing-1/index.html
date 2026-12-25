@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DashSwing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#18152f">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/src/screen.css">
+</head>
+<body>
+<div id="dash-rotate" aria-hidden="true"><div class="rot-card"><i>▭</i><b>Turn your phone</b><small>DashSwing plays in landscape only. Rotate the device.</small></div></div>
+<canvas id="scene" aria-label="Move with WASD, hold Shift to sprint, press Space to jump, hold E to swing, press X to interact, press N for the map, and press Escape for all controls."></canvas>
+<noscript>Enable JavaScript to play.</noscript>
+<div id="lh-intro" role="dialog" aria-label="LH Games intro" aria-modal="true" hidden>
+  <video playsinline muted aria-label="LH Games intro video"></video>
+  <div class="lh-intro-controls">
+    <span class="lh-intro-status" role="status"></span>
+    <button type="button" data-intro-sound>Enable intro sound</button>
+    <button type="button" data-intro-skip>Skip intro</button>
+  </div>
+</div>
+<!-- LH GAMES branding -->
+<div id="made-with" class="lhgames-brand"><span>LH GAMES</span></div>
+<!-- renderboy logo removed -->
+<script type="module" src="/src/intro.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body></html>

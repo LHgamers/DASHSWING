@@ -1,0 +1,27 @@
+import { chromium } from 'playwright'
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
+const errors=[]
+const page=await browser.newPage({viewport:{width:1280,height:800}})
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+page.on('pageerror',e=>errors.push('PAGEERROR '+e.message))
+await page.goto('http://127.0.0.1:3000/',{waitUntil:'domcontentloaded',timeout:120000})
+await page.waitForSelector('#dash-title',{state:'visible',timeout:120000})
+await page.waitForTimeout(1000)
+await page.screenshot({path:'out/shots/fp-title.png',timeout:120000,animations:'disabled'}).catch(e=>console.log('shot1',e.message))
+await page.click('[data-title="new"]',{force:true})
+await page.waitForTimeout(3500)
+console.log('BOUNDARY_AT_SPAWN:',await page.evaluate(()=>globalThis.__dash._game.motor.action.boundary))
+console.log('LIMIT_TEXT:',JSON.stringify(await page.locator('.ink-controls output').innerText().catch(()=>'')))
+// hold E at summit
+await page.keyboard.down('e')
+await page.waitForTimeout(1800)
+console.log('E_STATE:',await page.evaluate(()=>{const a=globalThis.__dash._game.motor.action;return {mode:a.mode,anchor:!!a.anchor,tension:+(a.tension||0).toFixed(2),boundary:!!a.boundary}}))
+await page.keyboard.up('e')
+await page.waitForTimeout(600)
+// first person
+await page.keyboard.press('c')
+await page.waitForTimeout(1200)
+console.log('FP:',await page.evaluate(()=>{const g=globalThis.__dash._game,c=g.lens;const cam=globalThis.__dash._ctx.camera;return {first:c.first,blend:+c.blend.toFixed(2),rot:[+cam.rotation.x.toFixed(3),+cam.rotation.y.toFixed(3),+cam.rotation.z.toFixed(3)],up:[+cam.up.x.toFixed(2),+cam.up.y.toFixed(2),+cam.up.z.toFixed(2)]}}))
+await page.screenshot({path:'out/shots/fp-first.png',timeout:120000,animations:'disabled'}).catch(e=>console.log('shot2',e.message))
+console.log('ERRORS:',JSON.stringify(errors.slice(0,12)))
+await browser.close()
